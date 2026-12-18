@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ALPARTA</title>
+<style>
+  :root{--navy:#0a1a3f;--blue:#0a5bd8;--sky:#18b0f5;--ink:#0f1b33;--muted:#5d6b85;--line:#e3e8f2;--bg:#f5f7fb}
+  *{box-sizing:border-box}
+  body{margin:0;width:400px;min-height:480px;font:13.5px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+  .hd{padding:14px 14px 12px;background:linear-gradient(120deg,#0a3fa8 0%,#0a5bd8 45%,#18b0f5 100%);color:#fff}
+  .hd .row{display:flex;align-items:center;justify-content:space-between}
+  .hd img{height:16px;display:block}
+  .hd .sub{font-size:12px;opacity:.85;margin-top:6px}
+  form{display:flex;gap:6px;margin-top:12px}
+  input{flex:1;border:0;border-radius:10px;padding:10px 12px;font:600 14px/1 inherit;outline:none;color:var(--ink)}
+  input::placeholder{color:#8a96ad;font-weight:500}
+  form button{border:0;border-radius:10px;padding:0 14px;font:700 13px/1 inherit;background:var(--navy);color:#fff;cursor:pointer}
+  .tabs{display:flex;border-bottom:1px solid var(--line)}
+  .tabs button{flex:1;border:0;background:none;padding:10px 0;font:700 12.5px/1 inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+  .tabs button.on{color:var(--blue);border-bottom-color:var(--blue)}
+  .pane{display:none}.pane.on{display:block}
+  .item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #eef2f8;cursor:pointer}
+  .item:hover{background:var(--bg)}
+  .item .n{font:700 13px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace}
+  .item .b{font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+  .item .m{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .tx{flex:1;min-width:0}
+  .item .x{border:0;background:none;color:#9aa6bb;font-size:16px;cursor:pointer;padding:2px 6px;border-radius:6px}
+  .item .x:hover{background:#eef2f8;color:#e0443a}
+  .bar{display:flex;gap:6px;padding:10px 14px}
+  .btn{border:0;border-radius:9px;padding:8px 12px;font:700 12.5px/1 inherit;background:#eaf0fb;color:#0f2a66;cursor:pointer}
+  .btn.pr{background:var(--blue);color:#fff}
+  .empty{padding:26px 20px;text-align:center;color:var(--muted)}
+  .empty b{display:block;color:var(--ink);font-size:14px;margin-bottom:6px}
+  .tip{margin:12px 14px;padding:10px 12px;border-radius:10px;background:var(--bg);color:var(--muted);font-size:12px}
+  .tip b{color:var(--ink)}
+  .set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #eef2f8}
+  .set small{display:block;color:var(--muted)}
+  .ft{padding:10px 14px;color:var(--muted);font-size:11.5px;display:flex;justify-content:space-between}
+  .ft a{color:var(--blue);font-weight:700;text-decoration:none}
+  #card{display:none}
+  body.ai .hd form,body.ai .hd .sub{display:none}body.ai .ft{display:none}
+  .ai-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 12px;font-size:11.5px;color:var(--muted);border-bottom:1px solid #eef2f8}
+  .ai-bar a{color:var(--blue);font-weight:700;text-decoration:none;cursor:pointer}
+  #aiframe{display:block;width:100%;height:500px;border:0;background:#fff}
+  .acc{margin:12px 14px;padding:14px;border-radius:12px;background:linear-gradient(120deg,#eef5ff,#f6f9ff);border:1px solid #d5e3ff}
+  .acc b{display:block;font-size:14px;margin-bottom:4px}.acc p{margin:0 0 10px;color:var(--muted);font-size:12.5px}
+  .acc .who{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .nudge{display:flex;align-items:center;gap:10px;margin:10px 14px 0;padding:10px 12px;border-radius:12px;background:#eef5ff;border:1px solid #d5e3ff;font-size:12.5px}
+  .nudge span{flex:1}.nudge .x2{border:0;background:none;color:#9aa6bb;font-size:15px;cursor:pointer}
+  .tabs button .new{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:6px;background:#18b0f5;color:#fff;font-size:9.5px;vertical-align:1px}
+</style>
+</head>
+<body>
+  <div class="hd">
+    <div class="row"><img src="img/word-white.png" alt="ALPARTA"><span style="font-size:11px;opacity:.8">бесплатно</span></div>
+    <div class="sub">Аналоги, оригинальные номера и применяемость по номеру детали</div>
+    <form id="f"><input id="q" placeholder="Номер детали, например OC90" autocomplete="off" maxlength="40"><button>Найти</button></form>
+  </div>
+  <div id="card"></div>
+  <div id="main">
+    <div class="tabs"><button data-t="ai">💬 ИИ-чат</button><button data-t="recent" class="on">Недавние</button><button data-t="list">Мой список <span id="lc"></span></button><button data-t="set">Настройки</button></div>
+    <div class="pane" id="p-ai"><div class="ai-bar"><span>Подбор по номеру, VIN или машине</span><span><a id="aiside">Сбоку ⇥</a> · <a id="aitab">Во вкладке ↗</a></span></div><iframe id="aiframe" title="ИИ-консультант ALPARTA" allow="microphone; clipboard-write"></iframe></div>
+    <div id="nudge"></div>
+    <div class="pane on" id="p-recent"></div>
+    <div class="pane" id="p-list"></div>
+    <div class="pane" id="p-set">
+      <div class="acc" id="acc"></div>
+      <label class="set"><span>Значки у номеров на сайтах запчастей<small>Exist, Emex, Автопитер, Drom, Авито, Ozon, Wildberries и другие</small></span><input type="checkbox" id="hl"></label>
+      <div class="tip"><b>Как искать на любом сайте:</b> выделите номер детали, нажмите правую кнопку мыши и выберите «Найти в ALPARTA». Или нажмите <b>Alt+Shift+A</b>.</div>
+    </div>
+  </div>
+  <div class="ft"><span>Данные: <a href="https://alparta.ru/?utm_source=alparta-extension" target="_blank">ALPARTA Data</a> · часть <a href="https://alparta.ru/?utm_source=extension" target="_blank">alparta.ru</a></span><span id="ver"></span></div>
+<script src="card.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "manifest_version": 3,
+  "name": "ALPARTA — аналоги и кроссы автозапчастей",
+  "short_name": "ALPARTA",
+  "version": "1.2.1",
+  "description": "Аналоги и применяемость по номеру детали на любом сайте плюс ИИ-консультант. Часть alparta.ru, данные ALPARTA Data.",
+  "default_locale": "ru",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ALPARTA: поиск по номеру детали",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms",
+    "sidePanel",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://alparta.ru/*"
+  ],
+  "commands": {
+    "lookup-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "Найти выделенный номер в ALPARTA"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.exist.ru/*",
+        "https://exist.ru/*",
+        "https://*.emex.ru/*",
+        "https://emex.ru/*",
+        "https://*.autopiter.ru/*",
+        "https://autopiter.ru/*",
+        "https://*.drom.ru/*",
+        "https://www.avito.ru/*",
+        "https://www.ozon.ru/*",
+        "https://ozon.ru/*",
+        "https://www.wildberries.ru/*",
+        "https://*.zzap.ru/*",
+        "https://*.autodoc.ru/*",
+        "https://*.armtek.ru/*",
+        "https://*.rossko.ru/*",
+        "https://*.autoeuro.ru/*",
+        "https://*.mikado-parts.ru/*"
+      ],
+      "js": [
+        "card.js",
+        "panel.js",
+        "highlight.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "img/badge.png",
+        "img/word-white.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "homepage_url": "https://alparta.ru/extension/",
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

@@ -1,0 +1,11 @@
+dist/
+node_modules/
+*.zip
+*.crx
+*.xpi
+*.pem
+ext.bak-*/
+ext-bak-*/
+*.bak*
+.env
+__pycache__/
