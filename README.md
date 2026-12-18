@@ -35,4 +35,4 @@ Only part-number candidates found on the page (not the page text), search querie
 
 ## License
 
-All rights reserved, see [LICENSE](LICENSE).
+MIT License - see [LICENSE](LICENSE).
