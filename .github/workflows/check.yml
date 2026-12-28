@@ -1,0 +1,28 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check script syntax
+        run: git ls-files 'ext/*.js' | xargs -n1 node --check
+      - name: Validate manifest and locales
+        run: git ls-files 'ext/*.json' | xargs -n1 python -m json.tool > /dev/null
+      - name: Build packages
+        run: |
+          python make_zips.py
+          python make_firefox.py
